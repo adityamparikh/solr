@@ -179,8 +179,9 @@ Leave out `-p` if you want to look at the backport before pushing it.
 If you need to backport to an additional branch, such as `branch_9_2`, you can add an additional `-b branch_9_2` to the command.
 If your remote that tracks the apache repo is not named "apache", then use a that name after the `-r` option.
 
-You should have seen the commit hash echoed when you committed to apache/main, if not and you included the SOLR-####, the JIRA will have it.
-Otherwise run `git checkout main && git log` and find the hash for the commit you want to backport.
+Use the hash of the squashed commit on `main`, not of a commit on your PR branch.
+Github shows it on the PR page once the PR is merged, and if you included the SOLR-####, the JIRA will have it.
+Otherwise run `git fetch apache && git log apache/main` and find the hash for the commit you want to backport.
 
 The backport might fail because the cherry pick has conflicts.
 If that's the case, then you can do the following.
@@ -203,10 +204,10 @@ The script above just does most of it for you
 
 [console]
 ----
-$ git checkout apache/branch_9x
-$ git pull apache
+$ git fetch apache
+$ git checkout apache/branch_9x # Git will say you are in a "detached HEAD" state, that is expected
 $ git cherry-pick <hash>
 $ ./gradlew check -x test # Run tests if you need to
 $ git show HEAD # This will show you the commit you are about to push, make sure it looks right
-$ git push apache branch_9x
+$ git push apache HEAD:branch_9x
 ----
