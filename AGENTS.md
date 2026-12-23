@@ -4,7 +4,7 @@ While README.md and CONTRIBUTING.md are mainly written for humans, this file is 
 
 ## Source Layout
 
-- `solr/` — the main source tree; `solr/README.adoc` describes each directory in it. Optional features live in `solr/modules/`
+- `solr/` — the main source tree; `solr/README.adoc` describes most of its directories. Optional features live in `solr/modules/`
 - `ui/` — the new Admin UI (Kotlin/Compose), a separate Gradle build; see `dev-docs/ui/`. The original AngularJS Admin UI is in `solr/webapp/`
 - `gradle/` — build logic and `libs.versions.toml`; `build-tools/` — included builds that support the main build; `platform/` — dependency version alignment
 - `dev-tools/scripts/` — backport, release and other developer scripts; see its `README.md`

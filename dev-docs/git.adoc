@@ -73,9 +73,10 @@ Dawid's Git Page has details on how to create a branch and push it to the remote
 
 [console]
 ----
-$ git fetch apache
-$ git checkout --no-track -b feature-name apache/main # --no-track keeps "git push" from targeting apache/main
-$ git push -u fork feature-name
+$ git checkout apache/main
+$ git pull
+$ git checkout -b feature-name
+$ git push fork feature-name
 ----
 
 From now on, you can add files, commit and use `git push fork feature-name` whenever you want to upload your changes.
@@ -124,14 +125,14 @@ Once all development is done and you are ready to make your commit to `main`, th
 
 Since you have created a PR in Github, use the "Squash and Merge" option at the bottom of the PR.
 
-If this is grayed out and Github says that you have conflicts, use the <<Keeping your branch up-to-date with main>> section to help.
+If this is grayed out and Github says that you have conflicts, use the xref:#_keeping_your_branch_up_to_date_with_main[Keeping your branch up-to-date with main] section to help.
 **DO NOT follow the Github instructions on how to do this, if you have to do it manually.**
 Once this is done, hopefully you have new commit(s) in your PR and the checks will re-run.
 Once those pass you will get a green box allowing you to "Squash and Merge".
 
 That's it! Yay!
 
-Make sure to <<Backporting changes,backport>> your commit if it needs to go into a minor or patch release!
+Make sure to xref:#_backporting_changes[backport] your commit if it needs to go into a minor or patch release!
 
 === Using shared branches
 
@@ -154,14 +155,36 @@ However, if you do use a feature branch, make sure that it is deleted once devel
 
 == Simple commits
 
-Changes to `main` must go through a PR, but the PR does not require an approval.
-So for simple commits for simple JIRAs, when you do not need other people to review the commit:
+For simple commits for simple JIRAs, when you do not need other people to review the commit.
+Changes to `main` must still go through a PR, but the PR does not require an approval.
 
-. <<Creating a Branch,Create a branch>>, make your changes, and get through `gradlew test` and `gradlew check -x test`.
-. Commit with a message like "SOLR-####: additional comments, often the title of the JIRA", and push the branch to your fork.
-. <<Creating a PR,Create a PR>> and, once the checks pass, <<Merging Your PR/Branch with main,merge it>>.
+Update your repo and create a branch
 
-`git status` shows changes you have not committed yet, and `+git diff --stat apache/main...+` shows what your PR will contain.
+[,console]
+----
+$ git fetch apache
+$ git checkout --no-track -b <branch> apache/main
+----
+
+Make changes, get through `gradlew test` and `gradlew precommit` targets.
+
+[,console]
+----
+$ git add .
+$ git commit -m "SOLR####: additional comments, often the title of the JIRA" # (commits locally, nothing in ASF yet)
+$ git push -u fork <branch>
+----
+
+Then open a PR and, once the checks pass, <<Merging Your PR/Branch with main,merge it>>.
+
+Notes:
+
+At any time `git status` tells you whether you have anything local that isn't in sync with the branch you're on.
+This includes changes not committed locally, new files not added to the local repository.
+
+`+git diff --stat apache/main...+` will show you what your PR will contain.
+
+If you omit the `-m` flag you'll find yourself in a vi-like editor where you can enter long commit messages.
 
 == Backporting changes
 
@@ -174,14 +197,12 @@ Thanks to Jan, we have a wonderful tool that will do most of the backporting for
 $ ./dev-tools/scripts/cherrypick.sh -b branch_9x -r apache -p <commit hash>
 ----
 
-The above command will backport the commit hash you provide to `branch_9x`, run precommit, and then *push the result to the `apache` remote* (the `-p` flag).
-Leave out `-p` if you want to look at the backport before pushing it.
+The above command will backport the commit hash you provide to `branch_9x` after running precommit first (the `-p` flag).
 If you need to backport to an additional branch, such as `branch_9_2`, you can add an additional `-b branch_9_2` to the command.
 If your remote that tracks the apache repo is not named "apache", then use a that name after the `-r` option.
 
-Use the hash of the squashed commit on `main`, not of a commit on your PR branch.
-Github shows it on the PR page once the PR is merged, and if you included the SOLR-####, the JIRA will have it.
-Otherwise run `git fetch apache && git log apache/main` and find the hash for the commit you want to backport.
+You should have seen the commit hash echoed when you committed to apache/main, if not and you included the SOLR-####, the JIRA will have it.
+Otherwise run `git checkout main && git log` and find the hash for the commit you want to backport.
 
 The backport might fail because the cherry pick has conflicts.
 If that's the case, then you can do the following.
@@ -204,10 +225,10 @@ The script above just does most of it for you
 
 [console]
 ----
-$ git fetch apache
-$ git checkout apache/branch_9x # Git will say you are in a "detached HEAD" state, that is expected
+$ git checkout apache/branch_9x
+$ git pull apache
 $ git cherry-pick <hash>
 $ ./gradlew check -x test # Run tests if you need to
 $ git show HEAD # This will show you the commit you are about to push, make sure it looks right
-$ git push apache HEAD:branch_9x
+$ git push apache branch_9x
 ----

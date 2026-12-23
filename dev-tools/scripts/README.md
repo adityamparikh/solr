@@ -242,17 +242,6 @@ Extracts unique author names from all YAML changelog files in a version folder a
 TBD
 
 
-### cloud.sh
-
-Sets up and manages a local multi-node SolrCloud cluster for development testing. Copy it to a directory outside
-the checkout before using it. See `dev-docs/cloud-script.adoc`.
-
-### upload-maven.sh
-
-Uploads the Maven artifacts of a release candidate to the ASF Nexus repository. Requires ASF credentials.
-
-    Usage: dev-tools/scripts/upload-maven.sh -v <version> -c <commit-hash> -d <maven-artifacts-dir> -u <asf-username>
-
 ### cherrypick.sh
 
     Usage: dev-tools/scripts/cherrypick.sh [<options>] <commit-hash> [<commit-hash>...]
