@@ -155,24 +155,27 @@ However, if you do use a feature branch, make sure that it is deleted once devel
 
 == Simple commits
 
-For simple commits for simple JIRAs, when you do not expect to make a PR or have other people review the commit.
+For simple commits for simple JIRAs, when you do not need other people to review the commit.
+Changes to `main` must still go through a PR, but it does not require an approval.
 
-Update your repo (perhaps with .gitconfig making this use rebasing)
+Update your repo and create a branch
 
 [,console]
 ----
-$ git checkout origin/main
+$ git fetch apache
+$ git checkout -b <branch> apache/main
 ----
 
-Make changes, get through `gradlew test` and `gradlew precommit` targets.
+Make changes, get through `gradlew test` and `gradlew check -x test`.
 
 [,console]
 ----
 $ git add .
-$ git commit -m "SOLR####: additional comments, often the title of the JIRA" # (commits locally, nothing in ASF yet)
-$ git pull apache main
-$ git push apache main
+$ git commit -m "SOLR-####: additional comments, often the title of the JIRA" # (commits locally, nothing in ASF yet)
+$ git push fork <branch>
 ----
+
+Then open a PR and, once the checks pass, xref:#_merging_your_prbranch_with_main[merge it].
 
 Notes:
 
