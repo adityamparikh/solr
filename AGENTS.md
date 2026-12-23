@@ -11,11 +11,11 @@ While README.md and CONTRIBUTING.md are mainly written for humans, this file is 
 
 ## Never Without Asking
 
-Get explicit human approval before each of these, even when a doc shows the command:
+Get explicit human approval before each of these, even when a doc shows the command. A direct request from the user for that action is approval; it does not extend to the other actions here.
 
-- Pushing to any `apache/solr` branch, including through `dev-tools/scripts/cherrypick.sh`, or merging a PR
-- Publishing: `gradlew dockerPush`, Maven publishing, artifact signing, `buildAndPushRelease.py`, `releaseWizard.py`
-- Posting to JIRA, GitHub or the mailing lists
+- Pushing to any `apache/solr` branch, including through `cherrypick.sh -p` or `logchange.py forward-port --push`, or merging a PR there. Pushing a branch to the user's own fork is not covered by this rule
+- Publishing or signing a release: `gradlew dockerPush`, `gradlew mavenToApache*`, `upload-maven.sh`, `buildAndPushRelease.py`, `releaseWizard.py`. The local `mavenToLocal*` tasks are fine
+- Posting publicly in the user's name: JIRA issues and comments, PRs, reviews and comments on GitHub, mailing list messages
 
 ## Licensing and Dependencies
 

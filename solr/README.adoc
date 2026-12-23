@@ -52,6 +52,9 @@ Licenses, notice files and signatures for Solr dependencies.
 link:modules/[]::
 Contains modules to extend the functionality of Solr.
 
+link:monitoring/[]::
+Grafana dashboard, Prometheus alert rules and an example OpenTelemetry Collector config for monitoring Solr.
+
 link:packaging/[]::
 Gradle project to build the binary release of Solr.
 
@@ -63,6 +66,9 @@ The Solr Reference Guide source files including Java examples.
 
 link:solrj/[]::
 Solr client code for Java applications - common.
+
+link:solrj-jetty/[]::
+SolrJ HTTP clients based on Jetty.
 
 link:solrj-streaming/[]::
 SolrJ additional API for Streaming Aggregation.
