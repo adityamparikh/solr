@@ -37,6 +37,7 @@
 ** xref:tutorial-securing-solr.adoc[]
 ** xref:tutorial-opennlp.adoc[]
 ** xref:tutorial-aws.adoc[]
+** xref:tutorial-solr-mcp.adoc[]
 
 * xref:solr-admin-ui.adoc[]
 * xref:about-this-guide.adoc[]
